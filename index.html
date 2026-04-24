@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderWorld</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>
+
+function scrollToCards() {
+    document.getElementById("destinations").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function goPage(page) {
+    window.location.href = page;
+}
+window.addEventListener("scroll", function () {
+    const nav = document.querySelector("nav");
+
+    if (window.scrollY > 50) {
+        nav.style.background = "rgba(0,0,0,0.6)";
+    } else {
+        nav.style.background = "transparent";
+    }
+});
+
+const button = document.querySelector(".hero button");
+
+button.addEventListener("click", function () {
+    button.style.transform = "scale(0.95)";
+
+    setTimeout(() => {
+        button.style.transform = "scale(1)";
+    }, 150);
+});
+
+</script>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    background:#000;
+}
+
+.video-container{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    z-index:-2;
+}
+
+video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.65));
+    z-index:-1;
+}
+
+nav{
+    width:100%;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+    position:fixed;
+    top:0;
+    z-index:10;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    color:#ffd700;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:120px 20px 40px;
+}
+
+.hero h1{
+    font-size:70px;
+    max-width:900px;
+    line-height:1.1;
+    text-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    color:#eee;
+}
+
+.hero button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ffd700;
+    color:#111;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    transform:scale(1.08);
+}
+
+.section{
+    padding:40px 50px 80px;
+}
+
+.section h2{
+    text-align:center;
+    color:white;
+    font-size:42px;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    position:relative;
+    height:360px;
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 15px 35px rgba(0,0,0,0.35);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.card-content{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:20px;
+    background:linear-gradient(transparent,rgba(0,0,0,0.85));
+    color:white;
+}
+
+.card-content h3{
+    font-size:26px;
+}
+
+.card-content p{
+    font-size:14px;
+    margin-top:5px;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:white;
+    background:rgba(0,0,0,0.45);
+}
+
+@media(max-width:768px){
+    nav{
+        padding:15px 20px;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .section{
+        padding:20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="video-container">
+<video autoplay muted loop playsinline>
+<source src="From KlickPin CF Discover Stunning DIY wall art projects for your next Pinterest save with simple details that elevate the final look - Pin-885942557938053829.mp4" type="video/mp4">
+</video>
+</div>
+<div class="overlay"></div>
+
+<nav>
+<div class="logo">WanderWorld</div>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+</nav>
+
+
+<section class="hero">
+<h1>Explore The World's Most Beautiful Destinations</h1>
+<p>Your journey starts here</p>
+<button onclick="scrollToCards()">Explore Now</button>
+</section>
+
+
+<section class="section" id="destinations">
+<h2>Top Dream Places</h2>
+
+<div class="cards">
+
+<div class="card" onclick="goPage('hawaii.html')">
+<img src="From KlickPin CF Luxury Workwear Outfits for 2026 - Pin-892135007429937839.jpg">
+<div class="card-content">
+<h3>Hawaii</h3>
+<p>Tropical paradise and ocean beauty</p>
+</div>
+</div>
+
+<div class="card" onclick="goPage('swiss.html')">
+<img src="From KlickPin CF Smart democracy notes for thoughtful sharing with ideas people actually use that stay calm and fair - Pin-529173024989377093.jpg">
+<div class="card-content">
+<h3>Swiss Alps</h3>
+<p>Snow mountains and luxury views</p>
+</div>
+</div>
+
+<div class="card" onclick="goPage('norway.html')">
+<img src="From KlickPin CF Try Easy holiday tablescape ideas that help you create a beautiful result without overspending for ideas worth saving right now - Pin-638033472247232739.jpg">
+<div class="card-content">
+<h3>Norway</h3>
+<p>Fjords, lights and magical nature</p>
+</div>
+</div>
+
+<div class="card" onclick="goPage('egypt.html')">
+<img src="From KlickPin CF Confident daily words for thoughtful sharing that feel fresh and shareable for your next post 💬 - Pin-799248265156731409.jpg">
+<div class="card-content">
+<h3>Egypt</h3>
+<p>Pyramids and ancient wonders</p>
+</div>
+</div>
+
+<div class="card" onclick="goPage('caribbean.html')">
+<img src="From KlickPin CF Try Easy holiday tablescape ideas that help you create a beautiful result without overspending for ideas worth saving right now - Pin-638033472247232739.jpg">
+<div class="card-content">
+<h3>Caribbean</h3>
+<p>Crystal beaches and island vibes</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 WanderWorld | Designed for Travel Lovers
+</footer>
+
+<script>
+function scrollToCards(){
+    document.getElementById("destinations").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function goPage(page){
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>
